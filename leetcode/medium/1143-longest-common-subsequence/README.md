@@ -4,16 +4,18 @@
 
 ## Problem
 
-Given two strings `text1` and `text2`, return  *the length of their longest  **common subsequence**.* If there is no  **common subsequence**, return `0`.
+Given two strings `text1` and `text2`, return *the length of their longest **common subsequence**.* If there is no **common subsequence**, return `0`.
 
-A  **subsequence**  of a string is a new string generated from the original string with some characters (can be none) deleted without changing the relative order of the remaining characters.
+A **subsequence** of a string is a new string generated from the original string with some characters (can be none) deleted without changing the relative order of the remaining characters.
 
-- For example, "ace" is a subsequence of "abcde".
+- For example, `"ace"` is a subsequence of `"abcde"`.
 
-A  **common subsequence**  of two strings is a subsequence that is common to both strings.
+A **common subsequence** of two strings is a subsequence that is common to both strings.
 
  
 
+Original
+Java
  **Example 1:** 
 
 ```
@@ -45,45 +47,33 @@ Explanation: There is no such common subsequence, so the result is 0.
 
  **Constraints:** 
 
-- 1 <= text1.length, text2.length <= 1000
-- text1 and text2 consist of only lowercase English characters.
+- `1 <= text1.length, text2.length <= 1000`
+- `text1` and `text2` consist of only lowercase English characters.
 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 35 ms (beats 6.20%)  
-**Memory:** 55 MB (beats 5.67%)  
-**Submitted:** 2026-10-30T18:17:13.958Z  
+**Runtime:** 24 ms (beats 73.74%)  
+**Memory:** 56.8 MB (beats 15.79%)  
+**Submitted:** 2027-01-02T15:59:05.048Z  
 
 ```java
 class Solution {
-    static int[][] dp;
-    public int lcs(int i,int j,StringBuilder a, StringBuilder b) {
-        
+    public int longestCommonSubsequence(String a, String b) {
         int m = a.length();
         int n = b.length();
-        if(i<0 || j<0 ) return 0;
-        if(dp[i][j] != -1) return dp[i][j];
-
-        if(a.charAt(i) == b.charAt(j)){
-            return dp[i][j] = 1+lcs(i-1,j-1,a,b); 
-        }else{
-            return dp[i][j] = Math.max(lcs(i-1,j,a,b),lcs(i,j-1,a,b));
-        }
-    }
-    public int longestCommonSubsequence(String text1, String text2) {
-       
-        StringBuilder a = new StringBuilder(text1);
-         StringBuilder b = new StringBuilder(text2);
-          int m = a.length();
-        int n = b.length();
-        dp = new int[m][n];
-        for(int i=0;i<dp.length;i++){
-            for(int j=0;j<dp[0].length;j++){
-                dp[i][j] = -1;
+        int[][] dp = new int[m+1][n+1];
+        for(int i=1;i<=m;i++){
+            for(int j=1;j<=n;j++){
+                if(a.charAt(i-1)== b.charAt(j-1)){
+                    dp[i][j] = 1 + dp[i-1][j-1];
+                }
+                else{
+                    dp[i][j] = Math.max(dp[i][j-1],dp[i-1][j]);
+                }
             }
         }
-        return lcs(m-1,n-1,a,b);
+        return dp[m][n];
     }
 }
 ```
